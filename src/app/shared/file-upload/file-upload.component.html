@@ -1,0 +1,30 @@
+<div
+  class="drag-drop-area"
+  [class.dragging]="isDragging"
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave($event)"
+  (drop)="onDrop($event)"
+>
+  <div *ngIf="!selectedFile" class="initial-state">
+    <i class="pi pi-cloud-upload"></i>
+    <div class="text-area">
+      <p class="main-text">Selecione ou arraste um arquivo</p>
+      <p class="secondary-text">Tipo: RTN. O tamanho do arquivo não pode ser maior que 10MB.</p>
+    </div>
+    <button class="select-button">
+      Selecionar
+    </button>
+  </div>
+
+  <div *ngIf="selectedFile" class="file-info-state">
+    <div class="file-details">
+      <i class="pi pi-file"></i>
+      <span>{{ selectedFile.name }}</span>
+    </div>
+    <div class="file-size">{{ selectedFile.size / 1000000 | number: '1.2-2' }}MB</div>
+    <div class="delete-icon" (click)="removeFile()">
+      <i class="pi pi-trash"></i>
+    </div>
+  </div>
+
+</div>

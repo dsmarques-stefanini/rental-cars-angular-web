@@ -1,0 +1,55 @@
+.drag-drop-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px;
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+
+  &.dragging {
+    border-color: #007bff;
+  }
+}
+
+.initial-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .pi-cloud-upload {
+    font-size: 4rem;
+    color: #007bff;
+    margin-bottom: 10px;
+  }
+
+  .main-text {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin: 0;
+  }
+
+  .secondary-text {
+    font-size: 0.9rem;
+    color: #666;
+    margin: 5px 0 20px 0;
+  }
+}
+
+.select-button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: #0056b3;
+  }
+}
