@@ -1,0 +1,60 @@
+<div class="reports-page">
+  <div class="page-header">
+    <h1>Relatórios</h1>
+    <p>Preencha o filtro para realizar uma pesquisa.</p>
+  </div>
+
+  <div class="filters-section">
+    <div class="filter-item">
+      <label for="rental-date">Data do aluguel</label>
+      <input type="date" id="rental-date" />
+    </div>
+
+    <div class="filter-item">
+      <label for="car-model">Modelo do carro</label>
+      <select id="car-model">
+        <option value="">Todos</option>
+      </select>
+    </div>
+
+    <button class="search-button">Buscar</button>
+  </div>
+
+  <div class="table-section">
+    <p-table [value]="rentals" [responsive]="true">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Data</th>
+          <th>Modelo</th>
+          <th>KM</th>
+          <th>Cliente</th>
+          <th>Telefone</th>
+          <th>Devolução</th>
+          <th>Pago</th>
+          <th>Valor</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-rental>
+        <tr>
+          <td>{{ rental.date }}</td>
+          <td>{{ rental.model }}</td>
+          <td>{{ rental.km }}</td>
+          <td>{{ rental.client }}</td>
+          <td>{{ rental.phone }}</td>
+          <td>{{ rental.returnDate }}</td>
+          <td>
+            <span [class.paid]="rental.paid" [class.unpaid]="!rental.paid">{{
+              rental.paid ? 'SIM' : 'NÃO'
+            }}</span>
+          </td>
+          <td>{{ rental.value | currency : 'BRL' }}</td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="summary">
+        <div class="summary-footer">
+          Soma de débitos : {{ totalDebt | currency : 'BRL' }}
+        </div>
+      </ng-template>
+    </p-table>
+  </div>
+</div>

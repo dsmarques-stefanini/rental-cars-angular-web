@@ -1,70 +1,38 @@
-import { RouterOutlet } from '@angular/router';
-import { TOOGLE_SIDEBAR } from './layout.animation';
-import { ToastModule } from 'primeng/toast';
-import { ConfirmationService, MenuItem, MessageService } from 'primeng/api';
-import { ConfirmDialogModule } from 'primeng/confirmdialog';
-import { BreadcrumbModule } from 'primeng/breadcrumb';
 import { Component, OnInit } from '@angular/core';
-import { HeaderComponent } from '../template/header/header.component';
+import { RouterOutlet } from '@angular/router';
+import { MenuItem } from 'primeng/api';
 import { SideMenuComponent } from '../template/side-menu/side-menu.component';
-import { FooterComponent } from '../template/footer/footer.component';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-layout',
   standalone: true,
   imports: [
-    HeaderComponent,
-    SideMenuComponent,
-    FooterComponent,
+    CommonModule,
     RouterOutlet,
-    ToastModule,
-    ConfirmDialogModule,
-    BreadcrumbModule,
+    SideMenuComponent
   ],
-  providers: [MessageService, ConfirmationService],
-  animations: [TOOGLE_SIDEBAR],
   templateUrl: './layout.component.html',
   styleUrl: './layout.component.scss',
 })
 export class LayoutComponent implements OnInit {
-  items!: MenuItem[];
 
-  breadcumbs: MenuItem[] = [{ label: 'Pagina Inicial' }];
+  items: MenuItem[] = [];
 
-  breadcumbsHome!: MenuItem;
+  constructor() {}
 
   ngOnInit(): void {
     this.items = [
       {
-        label: 'Item Menu 1',
-        icon: 'fa fa-search fa-lg',
-        command: () => {},
+        label: 'Aluguéis',
+        icon: 'pi pi-car',
+        routerLink: '/alugueis'
       },
       {
-        label: 'Item Menu 2',
-        icon: 'fa fa-home fa-lg',
-        command: () => {},
-      },
-      {
-        label: 'Item Menu 3',
-        icon: 'fa fa-folder-open',
-        command: () => {},
-      },
-      {
-        label: 'Item Menu 4',
-        icon: ' fa fa-money',
-        command: () => {},
-      },
+        label: 'Relatórios',
+        icon: 'pi pi-file-o',
+        routerLink: '/relatorios'
+      }
     ];
-  }
-
-  isOpenMenu: boolean = true;
-
-  exibirMenu(value: boolean) {
-    this.isOpenMenu = value;
-  }
-
-  hasOpen(): string {
-    return this.isOpenMenu ? 'open' : 'closed';
   }
 }
